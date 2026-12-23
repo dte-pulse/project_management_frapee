@@ -8,18 +8,19 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext", "hrms"]
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "project_mgmt_ui",
-# 		"logo": "/assets/project_mgmt_ui/logo.png",
-# 		"title": "Project Management",
-# 		"route": "/project_mgmt_ui",
-# 		"has_permission": "project_mgmt_ui.api.permission.has_app_permission",
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "project_mgmt_ui",
+		"logo": "/assets/project_mgmt_ui/images/project-management-logo.svg",
+		"title": "Project Management",
+		"route": "/desk/project-management",
+		"has_permission": "project_mgmt_ui.check_app_permission",
+		"sequence_id": 3,
+	}
+]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -279,3 +280,83 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Project Bucket and Task Repeat customizations
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"Task-bucket_select",
+					"Task-bucket",
+					"Task-sb_repeat",
+					"Task-repeat",
+					"Task-is_recurring",
+					"Task-recurrence",
+					"Task-recurrence_source",
+				],
+			]
+		],
+	},
+	{
+		"dt": "Property Setter",
+		"filters": [
+			[
+				"doc_type",
+				"=",
+				"Task",
+			],
+			[
+				"field_name",
+				"=",
+				"exp_end_date",
+			],
+			[
+				"property",
+				"=",
+				"label",
+			],
+		],
+	},
+]
+
+doctype_js = {"Task": "public/js/task.js"}
+
+doc_events = {
+	"Task": {
+		"validate": "project_mgmt_ui.recurrence.task_hooks.validate_task",
+		"after_insert": "project_mgmt_ui.recurrence.task_hooks.sync_task_recurrence",
+		"on_update": [
+			"project_mgmt_ui.recurrence.task_hooks.sync_task_recurrence",
+			"project_mgmt_ui.todo.sync.sync_task_to_personal_todos",
+		],
+	},
+	"ToDo": {
+		"after_insert": "project_mgmt_ui.todo.sync.sync_assignment_to_personal_todo",
+		"on_update": "project_mgmt_ui.todo.sync.sync_assignment_to_personal_todo",
+	},
+}
+
+permission_query_conditions = {
+	"Personal To Do": "project_mgmt_ui.todo.permissions.personal_todo_query",
+	"Personal To Do List": "project_mgmt_ui.todo.permissions.personal_todo_list_query",
+}
+
+has_permission = {
+	"Personal To Do": "project_mgmt_ui.todo.permissions.personal_todo_has_permission",
+	"Personal To Do List": "project_mgmt_ui.todo.permissions.personal_todo_list_has_permission",
+}
+
+scheduler_events = {
+	"cron": {
+		"0/5 * * * *": [
+			"project_mgmt_ui.todo.reminders.send_due_reminders",
+		],
+	},
+	"daily": [
+		"project_mgmt_ui.recurrence.scheduler.create_due_tasks",
+	],
+}
