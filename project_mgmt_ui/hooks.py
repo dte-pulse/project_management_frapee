@@ -297,6 +297,9 @@ fixtures = [
 					"Task-is_recurring",
 					"Task-recurrence",
 					"Task-recurrence_source",
+					"Project-tasks_tab",
+					"Project-details_tab",
+					"Project-tasks_html",
 				],
 			]
 		],
@@ -323,7 +326,10 @@ fixtures = [
 	},
 ]
 
-doctype_js = {"Task": "public/js/task.js"}
+doctype_js = {
+	"Task": "public/js/task.js",
+	"Project": "public/js/project.js",
+}
 
 doc_events = {
 	"Task": {
