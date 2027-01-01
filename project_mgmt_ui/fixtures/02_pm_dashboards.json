@@ -1,0 +1,17 @@
+[
+ {
+  "doctype": "Dashboard",
+  "name": "PM Project Dashboard",
+  "dashboard_name": "PM Project Dashboard",
+  "module": "Project Management",
+  "is_default": 0,
+  "is_standard": 0,
+  "charts": [
+   {
+    "chart": "PM Project Summary",
+    "width": "Full"
+   }
+  ],
+  "cards": []
+ }
+]

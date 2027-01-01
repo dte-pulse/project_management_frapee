@@ -1,0 +1,23 @@
+[
+ {
+  "doctype": "Dashboard Chart",
+  "name": "PM Project Summary",
+  "chart_name": "PM Project Summary",
+  "chart_type": "Report",
+  "report_name": "PM Project Summary",
+  "module": "Project Management",
+  "is_public": 1,
+  "is_standard": 0,
+  "custom_options": "{\"type\": \"bar\", \"axisOptions\": {\"shortenYAxisNumbers\": 1}, \"barOptions\": {\"stacked\": 1}}",
+  "dynamic_filters_json": "{\"company\":\"frappe.defaults.get_user_default(\\\"Company\\\")\"}",
+  "empty_state_message": "How far along your open projects are.",
+  "filters_json": "{\"status\":\"Open\"}",
+  "number_of_groups": 0,
+  "show_values_over_chart": 1,
+  "timeseries": 0,
+  "type": "Line",
+  "use_report_chart": 1,
+  "y_axis": [],
+  "roles": []
+ }
+]

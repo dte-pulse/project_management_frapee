@@ -38,6 +38,10 @@ add_to_apps_screen = [
 # app_include_css = "/assets/project_mgmt_ui/css/project_mgmt_ui.css"
 # app_include_js = "/assets/project_mgmt_ui/js/project_mgmt_ui.js"
 
+# Keep PM routes (for example Task forms opened from a Project or To Do page) inside the
+# Project Management shell instead of switching to ERPNext's Projects shell.
+app_include_js = "/assets/project_mgmt_ui/js/pm_shell.js"
+
 # include js, css files in header of web template
 # web_include_css = "/assets/project_mgmt_ui/css/project_mgmt_ui.css"
 # web_include_js = "/assets/project_mgmt_ui/js/project_mgmt_ui.js"
@@ -321,6 +325,44 @@ fixtures = [
 				"property",
 				"=",
 				"label",
+			],
+		],
+	},
+	{
+		"dt": "Number Card",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"PM Open Projects",
+					"PM Non Completed Tasks",
+					"PM Timesheet Working Hours",
+				],
+			],
+		],
+	},
+	{
+		"dt": "Dashboard Chart",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"PM Project Summary",
+				],
+			],
+		],
+	},
+	{
+		"dt": "Dashboard",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"PM Project Dashboard",
+				],
 			],
 		],
 	},

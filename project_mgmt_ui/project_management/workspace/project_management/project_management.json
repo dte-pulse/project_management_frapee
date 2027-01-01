@@ -12,7 +12,7 @@
  "parent_page": "",
  "icon": "project",
  "type": "Workspace",
- "content": "[{\"id\": \"pmheader01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Project Management</b></span>\", \"col\": 12}}, {\"id\": \"pmcardprj1\", \"type\": \"card\", \"data\": {\"card_name\": \"Projects\", \"col\": 4}}, {\"id\": \"pmcardrep1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"pmcardset1\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"pmheader01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Project Management</b></span>\", \"col\": 12}}, {\"id\": \"pmchart01\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Project Summary\", \"col\": 12}}, {\"id\": \"pmncard01\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Projects\", \"col\": 4}}, {\"id\": \"pmncard02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Non Completed Tasks\", \"col\": 4}}, {\"id\": \"pmncard03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Timesheet Working Hours\", \"col\": 4}}, {\"id\": \"pmcardprj1\", \"type\": \"card\", \"data\": {\"card_name\": \"Projects\", \"col\": 4}}, {\"id\": \"pmcardrep1\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"pmcardset1\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "links": [
   {
    "hidden": 0,
@@ -47,8 +47,8 @@
    "is_query_report": 0,
    "label": "Weekly Timesheet",
    "link_count": 0,
-   "link_to": "Weekly Timesheet",
-   "link_type": "DocType",
+   "link_to": "weekly-timesheet",
+   "link_type": "Page",
    "onboard": 0,
    "type": "Link"
   },
@@ -65,7 +65,7 @@
    "is_query_report": 1,
    "label": "Project Summary",
    "link_count": 0,
-   "link_to": "Project Summary",
+   "link_to": "PM Project Summary",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -75,7 +75,7 @@
    "is_query_report": 1,
    "label": "Timesheet Billing Summary",
    "link_count": 0,
-   "link_to": "Timesheet Billing Summary",
+   "link_to": "PM Timesheet Billing Summary",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -85,7 +85,7 @@
    "is_query_report": 1,
    "label": "Daily Timesheet Summary",
    "link_count": 0,
-   "link_to": "Daily Timesheet Summary",
+   "link_to": "PM Daily Timesheet Summary",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -95,7 +95,7 @@
    "is_query_report": 1,
    "label": "Delayed Tasks Summary",
    "link_count": 0,
-   "link_to": "Delayed Tasks Summary",
+   "link_to": "PM Delayed Tasks Summary",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -105,7 +105,7 @@
    "is_query_report": 1,
    "label": "Project wise Stock Tracking",
    "link_count": 0,
-   "link_to": "Project wise Stock Tracking",
+   "link_to": "PM Project wise Stock Tracking",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -183,15 +183,33 @@
    "is_query_report": 0,
    "label": "Settings",
    "link_count": 0,
-   "link_to": "Project Management Settings",
+   "link_to": "Projects Settings",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
  "shortcuts": [],
- "charts": [],
- "number_cards": [],
+ "charts": [
+  {
+   "chart_name": "PM Project Summary",
+   "label": "Project Summary"
+  }
+ ],
+ "number_cards": [
+  {
+   "number_card_name": "PM Open Projects",
+   "label": "Open Projects"
+  },
+  {
+   "number_card_name": "PM Non Completed Tasks",
+   "label": "Non Completed Tasks"
+  },
+  {
+   "number_card_name": "PM Timesheet Working Hours",
+   "label": "Timesheet Working Hours"
+  }
+ ],
  "quick_lists": [],
  "roles": [],
  "custom_blocks": [],
